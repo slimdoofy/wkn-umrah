@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePackageStore } from "@/lib/package-store";
 import { nightsBetween } from "@/lib/flight-data";
 import { computePackageTotal } from "@/lib/package-pricing";
@@ -29,6 +30,12 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
     bookingId,
   } = store;
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [screen]);
+
   if (!searchParams) return null;
 
   function exit() {
@@ -39,8 +46,10 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
   const totalPassengers = searchParams.passengers.adults + searchParams.passengers.children;
   const nights = nightsBetween(searchParams.date, searchParams.returnDate);
 
+  let content = null;
+
   if (screen === "flight-results") {
-    return (
+    content = (
       <PackageFlightResults
         params={searchParams}
         flights={outboundFlights}
@@ -48,10 +57,8 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onBack={exit}
       />
     );
-  }
-
-  if (screen === "flight-fare" && outboundFlight && returnFlight) {
-    return (
+  } else if (screen === "flight-fare" && outboundFlight && returnFlight) {
+    content = (
       <PackageFareDetails
         outbound={outboundFlight}
         returnFlight={returnFlight}
@@ -61,10 +68,8 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onContinue={store.confirmFare}
       />
     );
-  }
-
-  if (screen === "addons") {
-    return (
+  } else if (screen === "addons") {
+    content = (
       <PackageAddonsScreen
         selectedAddons={selectedAddons}
         onToggle={store.toggleAddon}
@@ -72,10 +77,8 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onContinue={store.confirmAddons}
       />
     );
-  }
-
-  if (screen === "hotel-results") {
-    return (
+  } else if (screen === "hotel-results") {
+    content = (
       <PackageHotelResults
         city={searchParams.to.city}
         checkIn={searchParams.date}
@@ -85,10 +88,8 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onBack={store.goBack}
       />
     );
-  }
-
-  if (screen === "hotel-detail" && selectedHotel) {
-    return (
+  } else if (screen === "hotel-detail" && selectedHotel) {
+    content = (
       <PackageHotelDetail
         hotel={selectedHotel}
         nights={nights}
@@ -96,10 +97,8 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onSelectRoom={store.selectRoom}
       />
     );
-  }
-
-  if (screen === "passenger-details") {
-    return (
+  } else if (screen === "passenger-details") {
+    content = (
       <PackagePassengerDetails
         count={totalPassengers}
         onBack={store.goBack}
@@ -109,10 +108,14 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         }}
       />
     );
-  }
-
-  if (screen === "review-confirm" && outboundFlight && returnFlight && selectedHotel && selectedRoom) {
-    return (
+  } else if (
+    screen === "review-confirm" &&
+    outboundFlight &&
+    returnFlight &&
+    selectedHotel &&
+    selectedRoom
+  ) {
+    content = (
       <PackageReviewConfirm
         outboundFlight={outboundFlight}
         returnFlight={returnFlight}
@@ -128,10 +131,8 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onContinue={store.confirmReview}
       />
     );
-  }
-
-  if (screen === "payment" && outboundFlight && returnFlight && selectedHotel && selectedRoom) {
-    return (
+  } else if (screen === "payment" && outboundFlight && returnFlight && selectedHotel && selectedRoom) {
+    content = (
       <PackagePaymentScreen
         outboundFlight={outboundFlight}
         returnFlight={returnFlight}
@@ -146,9 +147,14 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
         onPay={store.completeBooking}
       />
     );
-  }
-
-  if (screen === "confirmation" && outboundFlight && returnFlight && selectedHotel && selectedRoom && bookingId) {
+  } else if (
+    screen === "confirmation" &&
+    outboundFlight &&
+    returnFlight &&
+    selectedHotel &&
+    selectedRoom &&
+    bookingId
+  ) {
     const { grandTotal } = computePackageTotal({
       outboundFlight,
       returnFlight,
@@ -157,7 +163,7 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
       selectedAddonIds: selectedAddons,
       totalPassengers: travellers.length || totalPassengers,
     });
-    return (
+    content = (
       <PackageConfirmationScreen
         bookingId={bookingId}
         outboundFlight={outboundFlight}
@@ -170,5 +176,9 @@ export function PackageFlow({ onExitToSearch }: { onExitToSearch: () => void }) 
     );
   }
 
-  return null;
+  return (
+    <div key={screen} className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
+      {content}
+    </div>
+  );
 }

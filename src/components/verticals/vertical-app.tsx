@@ -42,11 +42,7 @@ export function VerticalApp({ tab }: { tab: Exclude<NavTab, "flights"> }) {
 
   if (otherScreen === "results") {
     if (tab === "packages") {
-      return (
-        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
-          <PackageFlow onExitToSearch={backToOtherSearch} />
-        </div>
-      );
+      return <PackageFlow onExitToSearch={backToOtherSearch} />;
     }
     const copy = COPY[tab];
     return (

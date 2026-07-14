@@ -5,6 +5,7 @@ import { formatDateLabel, formatNaira } from "@/lib/flight-data";
 import { FlowHeader } from "@/components/flow-header";
 import { AirlineAvatar } from "@/components/packages/airline-avatar";
 import { FlightRouteVisual } from "@/components/packages/flight-route-visual";
+import { PssIcon } from "@/components/pss-icon";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { BanIcon, CalendarDaysIcon, ChevronDownIcon, SlidersHorizontalIcon } from "lucide-react";
@@ -70,7 +71,7 @@ function FlightCard({ flight, onSelect }: { flight: Flight; onSelect: () => void
             }}
             className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-pss"
           >
-            <span className="rounded bg-pss-soft px-1 py-0.5 text-[9px] font-bold text-pss-strong">PAY</span>
+            <PssIcon size={16} />
             Pay {formatNaira(downPayment(flight.price))} now
           </button>
         </div>

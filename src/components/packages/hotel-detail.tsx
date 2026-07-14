@@ -1,6 +1,7 @@
 "use client";
 
 import { FlowHeader } from "@/components/flow-header";
+import { PssIcon } from "@/components/pss-icon";
 import { Badge } from "@/components/ui/badge";
 import { formatNaira } from "@/lib/flight-data";
 import { toast } from "sonner";
@@ -103,9 +104,7 @@ export function PackageHotelDetail({
                     {formatNaira(room.pricePerNight)}/night · {nights}n
                   </p>
                   <div className="inline-flex items-center gap-1 rounded-full bg-pss-soft px-1.5 py-0.5 text-[9px] font-semibold text-pss-strong">
-                    <span className="rounded bg-pss px-1 py-0.5 text-[8px] font-bold text-pss-foreground">
-                      PAY
-                    </span>
+                    <PssIcon size={14} />
                     {formatNaira(downPayment(total))} down
                   </div>
                   <button

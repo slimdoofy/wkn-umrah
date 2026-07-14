@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FlowHeader } from "@/components/flow-header";
+import { PssIcon } from "@/components/pss-icon";
 import { Badge } from "@/components/ui/badge";
 import { formatDateLabel, formatNaira, nightsBetween } from "@/lib/flight-data";
 import { MADINAH_HOTELS } from "@/lib/hotels";
@@ -102,9 +103,7 @@ export function PackageHotelResults({
                       {formatNaira(hotel.pricePerNight)}/night
                     </p>
                     <div className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-pss-soft px-2 py-1 text-[11px] font-semibold text-pss-strong">
-                      <span className="rounded bg-pss px-1 py-0.5 text-[9px] font-bold text-pss-foreground">
-                        PAY
-                      </span>
+                      <PssIcon size={16} />
                       Pay Small Small · {formatNaira(downPayment(total))} down
                     </div>
                   </div>

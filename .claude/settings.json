@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/stanleyahuchogu/wkn-umrah && if [ -n \"$(git status --porcelain)\" ]; then git add -A && git commit -m \"Auto-deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)\" && git push origin main; fi; exit 0",
+            "timeout": 60,
+            "statusMessage": "Auto-committing and deploying to GitHub/Vercel..."
+          }
+        ]
+      }
+    ]
+  }
+}

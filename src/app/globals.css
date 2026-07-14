@@ -1,26 +1,216 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-pss: var(--pss);
+  --color-pss-foreground: var(--pss-foreground);
+  --color-pss-soft: var(--pss-soft);
+  --color-pss-strong: var(--pss-strong);
+  --color-pss-solid: var(--pss-solid);
+  --color-surface-tint: var(--surface-tint);
+  --color-search-from: var(--search-from);
+  --color-search-to: var(--search-to);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #f3f4f6;
+  --foreground: #0f2a38;
+  --card: #fff;
+  --card-foreground: #0f2a38;
+  --popover: #fff;
+  --popover-foreground: #0f2a38;
+  --primary: #004bbe;
+  --primary-hover: #003d9c;
+  --primary-foreground: #fff;
+  --secondary: #eceef1;
+  --secondary-foreground: #0f2a38;
+  --muted: #f3f4f6;
+  --muted-foreground: #5b6573;
+  --accent: #e6edfb;
+  --accent-foreground: #003d9c;
+  --destructive: #dc4b3e;
+  --destructive-foreground: #fff;
+  --destructive-soft: #fbe2df;
+  --success: #1fa463;
+  --success-foreground: #fff;
+  --success-soft: #e2f5ec;
+  --pss: #6d28d9;
+  --pss-foreground: #fff;
+  --pss-soft: #f1ebfc;
+  --pss-strong: #5b21b6;
+  --pss-solid: #6d28d9;
+  --surface-tint: #eef3fc;
+  --search-from: #f9a11b;
+  --search-to: #ef7e1b;
+  --brand-gradient: linear-gradient(135deg, #001845 0%, #004bbe 100%);
+  --grad-blue-from: #001845;
+  --grad-blue-to: #004bbe;
+  --grad-deep-from: #001845;
+  --grad-deep-to: #002059;
+  --border: #e5e7eb;
+  --input: #dde0e5;
+  --ring: #004bbe;
+  --radius: 1rem;
+  --sidebar: #fff;
+  --sidebar-foreground: #0f2a38;
+  --sidebar-primary: #004bbe;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #e6edfb;
+  --sidebar-accent-foreground: #003d9c;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #004bbe;
+}
+
+.dark {
+  --background: #0a1929;
+  --foreground: #eaf4fb;
+  --card: #0d2140;
+  --card-foreground: #eaf4fb;
+  --popover: #0d2140;
+  --popover-foreground: #eaf4fb;
+  --primary: #4f86f5;
+  --primary-hover: #6f9ff7;
+  --primary-foreground: #fff;
+  --secondary: #143055;
+  --secondary-foreground: #eaf4fb;
+  --muted: #102a4a;
+  --muted-foreground: #9db8cf;
+  --accent: #143a5e;
+  --accent-foreground: #aedcf3;
+  --destructive: #f0595e;
+  --destructive-foreground: #fff;
+  --destructive-soft: #3a1714;
+  --success: #34d399;
+  --success-foreground: #04231a;
+  --success-soft: #103a2c;
+  --pss: #b79bfb;
+  --pss-foreground: #fff;
+  --pss-soft: #2c1e50;
+  --pss-strong: #7c3aed;
+  --pss-solid: #6d28d9;
+  --surface-tint: #07152b;
+  --search-from: #f9a11b;
+  --search-to: #ef7e1b;
+  --brand-gradient: linear-gradient(135deg, #001233 0%, #003d9c 100%);
+  --grad-blue-from: #001233;
+  --grad-blue-to: #003d9c;
+  --grad-deep-from: #001233;
+  --grad-deep-to: #002059;
+  --border: #20385a;
+  --input: #20385a;
+  --ring: #4f86f5;
+  --sidebar: #0d2140;
+  --sidebar-foreground: #eaf4fb;
+  --sidebar-primary: #4f86f5;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #143a5e;
+  --sidebar-accent-foreground: #aedcf3;
+  --sidebar-border: #20385a;
+  --sidebar-ring: #4f86f5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes kb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--kb-dir, 1) * -3px));
+  }
+}
+
+@keyframes kb-spark-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.kb-float {
+  animation: kb-float var(--kb-dur, 6s) ease-in-out var(--kb-delay, 0s) infinite;
+}
+
+.kb-spark-pulse {
+  animation:
+    kb-float var(--kb-dur, 6s) ease-in-out var(--kb-delay, 0s) infinite,
+    kb-spark-pulse calc(var(--kb-dur, 6s) * 0.7) ease-in-out var(--kb-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-float,
+  .kb-spark-pulse {
+    animation: none;
+  }
 }
